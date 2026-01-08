@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#fbd3e9,#cddafd);
+  color:#fff;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* ---------- LOCK SCREEN ---------- */
+#lock{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  backdrop-filter:blur(10px);
+}
+
+#lock h2{font-weight:400;}
+
+input{
+  padding:12px 20px;
+  border-radius:30px;
+  border:none;
+  outline:none;
+  font-size:16px;
+  text-align:center;
+}
+
+button{
+  margin-top:15px;
+  padding:12px 30px;
+  border-radius:30px;
+  border:none;
+  background:#ff7aa2;
+  color:white;
+  font-size:15px;
+}
+
+.hidden{display:none;}
+
+/* ---------- MAIN ---------- */
+h1{
+  margin-top:35px;
+  font-size:2.2em;
+  font-weight:500;
+}
+
+h2,h3{font-weight:400;}
+
+.card{
+  background:rgba(255,255,255,0.22);
+  backdrop-filter:blur(15px);
+  border-radius:22px;
+  padding:22px;
+  margin:22px auto;
+  width:90%;
+  max-width:420px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.15);
+}
+
+img{
+  width:100%;
+  border-radius:18px;
+  margin-top:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* LOVE TEXT */
+#love{
+  font-size:2em;
+  margin:15px 0;
+  animation:heartbeat 3s ease-in-out infinite;
+}
+
+@keyframes heartbeat{
+  0%{transform:scale(1);opacity:.7;}
+  50%{transform:scale(1.1);opacity:1;}
+  100%{transform:scale(1);opacity:.7;}
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  opacity:.6;
+  animation:float 8s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-1000px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div id="lock">
+  <h2>🔒 Enter Password</h2>
+  <input type="password" id="pass" placeholder="****">
+  <button onclick="unlock()">Unlock 🤍</button>
+</div>
+
+<!-- CONTENT -->
+<div id="content" class="hidden">
+
+<h1>Happy Birthday 🎂</h1>
+<h2>My Favorite Person 🤍</h2>
+<h3>My Love</h3>
+
+<div class="card" id="countdown">⏳ Counting moments...</div>
+
+<div id="love">I Love You 🤍</div>
+
+<div class="card">
+<p>
+happy birthday to my love 🤍  
+<br><br>
+mujhe bas ye bolna tha ki  
+<br>
+mujhe tumhari ye smile,  
+<br>
+aur ye din dono bahut achhe lagte hain.  
+<br><br>
+tum jaise ho…  
+<br>
+waise hi rehna.  
+<br><br>
+Simple, pyari, chatpati  
+<br>
+aur thodi si meri favourite.
+</p>
+</div>
+
+<div class="card">
+<h3> </h3>
+<img src="https://i.ibb.co/9kFXZJzM/image.jpg">
+</div>
+
+<button onclick="playMusic()">🎶 Play Music</button>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+</div>
+
+<script>
+function unlock(){
+  if(document.getElementById("pass").value==="0901"){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("content").classList.remove("hidden");
+  }else{
+    alert("Wrong password 💔");
+  }
+}
+
+/* COUNTDOWN (8 Jan 10:30 PM → 9 Jan 12 AM) */
+const target=new Date("Jan 9, 2026 00:00:00").getTime();
+setInterval(()=>{
+  const now=new Date().getTime();
+  const d=target-now;
+  const h=Math.floor(d/(1000*60*60));
+  const m=Math.floor((d/(1000*60))%60);
+  const s=Math.floor((d/1000)%60);
+  document.getElementById("countdown").innerHTML=
+  `⏳ ${h}h ${m}m ${s}s`;
+},1000);
+
+/* HEARTS */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="🤍";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=Math.random()*18+12+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},700);
+
+/* MUSIC */
+function playMusic(){
+  document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
